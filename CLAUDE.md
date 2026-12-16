@@ -1,0 +1,46 @@
+# Regeln für Änderungen an tz-app-kraefteuebersicht
+
+## Anleitung immer mitpflegen (verbindlich)
+
+`anleitung.html` beschreibt die Nutzung und alle Möglichkeiten der App. **Bei jeder Änderung** an Funktionen,
+Bedienung, Knopf- oder Feldbeschriftungen, Formaten, PDF-Ausgabe, Weitergabe/Einlesen, Übergabe an die Lagekarte,
+Grenzen oder Verhalten **wird `anleitung.html` im selben Commit angepasst**. Die Anleitung darf nie etwas beschreiben, das es
+nicht (mehr) gibt, und muss jede neue Funktion enthalten. Danach `README.md` auf Stimmigkeit prüfen.
+`test/anleitung.test.ts` prüft, dass jeder Knopf der App in der Anleitung vorkommt.
+
+Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests, Build).
+
+## Weitere Arbeitsweise
+
+- Vom Nutzer im Chat genannte Issues als GitHub-Issue im Repo anlegen und mit `Fixes #n` im Commit schließen.
+- Sprache in Oberfläche, Anleitung, Commits und Issues: Deutsch.
+- `npm run build` (Typprüfung + Tests + Build) muss vor dem Push durchlaufen.
+- Link und QR-Code verwenden die feste Adresse `https://kraefteuebersicht.tz-lehrte.de/` (`src/codec.ts`, `APP_ADRESSE`).
+- Vom Nutzer entschieden: Layout nach der Vorlage „Kräfteübersicht“, DIN A4 hoch; „Einsatzstelle“ ist eine Spalte ohne Unterteilung; je Einheit
+  Stärke, Zeitpunkte, Herkunft, Bemerkung; Arbeitsstand laufend änderbar, festgeschriebene Stände unveränderlich; Daten bleiben lokal.
+- Ergänzt gegenüber der Vorlage: Einsatz und Stand rechts in der Titelzeile, Summe der Stärken unten in jeder Spalte.
+- Schreibweise der Stärke (`F/UF/H=Gesamt`, Gesamt unterstrichen) und Kennungen der Zeichen sind wie in tz-app-schadenkonten.
+- Die Kräfteübersicht führt nur die eigene und unterstellte Einheiten; übergeordnete Führungsstellen gehören in die geplante Führungsharke.
+- `src/pdfdaten.ts` ist gleichlautend mit tz-app-meldung; der Name der eingebetteten Datei steht in `src/codec.ts`.
+- Beim Einlesen werden nicht festgeschriebene Änderungen nie überschrieben (`zusammenfuehren` in `src/uebersicht.ts`).
+
+## Taktische Zeichen
+
+`src/zeichen.json` wird mit `werkzeug/zeichen.py` aus einem Klon von
+[jonas-koeritz/Taktische-Zeichen](https://github.com/jonas-koeritz/Taktische-Zeichen) erzeugt und nicht von Hand geändert. Die Kennungen stehen in
+gespeicherten und weitergegebenen Daten: vorhandene nicht umbenennen. Fehlt ein Zeichen, wird die Einheit nur mit Text gezeigt.
+
+## Schnittstelle zur App Lagekarte (`tz-app-lagekarte`, noch nicht vorhanden, Issue #2)
+
+Nachgebildet nach tz-app-memo. Bis die Lagekarte Kräfteübersichten annimmt, steht `LAGEKARTE_VORHANDEN` in `src/lagekarte.ts` auf `false`;
+beide Knöpfe zeigen dann nur einen Hinweis.
+
+- Jede PDF enthält die eingebettete Datei `tz-kraefteuebersicht.json`: `{ format: 'tz-kraefteuebersicht', version: 1, exportiert, uebersichten: [Uebersicht] }`.
+  In der PDF eines Standes steht genau eine Übersicht, deren `staende` nur diesen Stand enthält (`src/codec.ts`, Felder in `src/typen.ts`).
+  `Uebersicht.id` und `Einheit.id` bleiben über alle Stände gleich.
+- Neuer Tab: `https://lagekarte.tz-lehrte.de/#kraefteuebersicht-empfang`. Die Lagekarte meldet `{ art: 'tz-lagekarte-bereit' }` an
+  `window.opener`, erhält `{ art: 'tz-kraefteuebersicht', name, pdf }` und antwortet `{ art: 'tz-lagekarte-ergebnis', ok, text }`.
+- Bereits geöffneter Tab: unsichtbares iframe `bruecke.html` der Lagekarte. Nachrichten: `tz-lagekarte-suchen`, `tz-kraefteuebersicht` →
+  `tz-lagekarte-bruecke-bereit`, `tz-lagekarte-tabs`, `tz-lagekarte-ergebnis`, `tz-lagekarte-keiner`.
+- Anderes Gerät: `src/kopplung.ts` und `src/offline.ts` wie in tz-app-memo, hier mit `kraefteuebersicht` an zweiter Stelle in `APP_NAME`.
+  Die Lagekarte muss die Liste in dieser Reihenfolge übernehmen, weil `offline.ts` die Stelle überträgt. Weitere Quellen nur hinten anfügen.

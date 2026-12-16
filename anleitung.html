@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anleitung – Kräfteübersicht</title>
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/thema.ts"></script>
+</head>
+<body class="anleitung-druck">
+  <!--
+    PFLEGEHINWEIS: Diese Anleitung beschreibt den aktuellen Stand der App.
+    Bei JEDER Änderung an Funktionen, Bedienung, Knöpfen, Texten, PDF-Ausgabe oder Weitergabe
+    ist diese Datei im selben Commit mit anzupassen (siehe CLAUDE.md).
+  -->
+  <header class="kopf">
+    <a class="knopf-start" href="./">←&nbsp;Zur App</a>
+    <a class="knopf-start nur-breit" href="https://lukas2138.github.io/tz-app-startseite/">Alle Apps</a>
+    <h1>Anleitung</h1>
+    <span style="margin-left:auto"></span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf-start" onclick="window.print()">⎙<span class="nur-breit">&nbsp;Drucken</span></button>
+  </header>
+
+  <main class="textseite anleitung">
+    <section class="karte">
+      <h2>Inhalt</h2>
+      <ol class="inhalt">
+        <li><a href="#ueberblick">Überblick</a></li>
+        <li><a href="#fuehren">Übersicht führen</a></li>
+        <li><a href="#angaben">Angaben zu einer Einheit</a></li>
+        <li><a href="#staende">Stände fertigstellen</a></li>
+        <li><a href="#pdf">PDF, Drucken und als Datei weiterschicken</a></li>
+        <li><a href="#weitergabe">Link und QR-Code</a></li>
+        <li><a href="#lagekarte">Übergabe an die Lagekarte</a></li>
+        <li><a href="#liste">Mehrere Übersichten, Sicherung, Löschen</a></li>
+        <li><a href="#darstellung">Darstellung hell/dunkel</a></li>
+        <li><a href="#wichtig">Wichtig zu wissen</a></li>
+      </ol>
+    </section>
+
+    <section class="karte" id="ueberblick">
+      <h2>1. Überblick</h2>
+      <p>Die App zeigt, welche Kräfte <strong>angefordert</strong>, <strong>auf dem Marsch</strong> und an der <strong>Einsatzstelle</strong>
+        sind. Die drei Spalten entsprechen der Vorlage „Kräfteübersicht“. Jede Einheit oder Person steht mit ihrem taktischen Zeichen in einer Spalte.</p>
+      <ul>
+        <li>Am <strong>Arbeitsstand</strong> wird laufend gearbeitet. <strong>„✔ Fertigstellen“</strong> schreibt den jetzigen Stand mit
+          Datum und Uhrzeit unveränderlich fest; danach geht es am Arbeitsstand weiter.</li>
+        <li>Ein Stand lässt sich als <strong>PDF</strong>, <strong>Link</strong> oder <strong>QR-Code</strong> weitergeben.</li>
+        <li>Alle Daten bleiben <strong>lokal auf dem Gerät</strong> im Browser – kein Login, kein Server.</li>
+        <li>Die App funktioniert nach dem ersten Aufruf auch <strong>ohne Internet</strong> und lässt sich über das Browser-Menü
+          („Zum Startbildschirm hinzufügen“ bzw. „App installieren“) wie eine App installieren.</li>
+        <li>Die <strong>Übergabe an die Lagekarte</strong> ist vorbereitet, aber noch nicht verfügbar (siehe <a href="#lagekarte">Abschnitt 7</a>).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="fuehren">
+      <h2>2. Übersicht führen</h2>
+      <ol>
+        <li>Oben den <em>Einsatz</em> eintragen. Er steht in der Liste und rechts oben in der PDF.</li>
+        <li>In der passenden Spalte <strong>„+ Einheit“</strong> tippen und ein <strong>taktisches Zeichen</strong> wählen. Die Bezeichnung
+          wird aus dem Zeichen übernommen und kann geändert werden.</li>
+        <li>Weitere <a href="#angaben">Angaben</a> eintragen und <strong>„Speichern“</strong> tippen.</li>
+        <li>Rückt die Einheit ab oder trifft sie ein, unter ihr auf den Knopf mit der nächsten Spalte tippen, z. B.
+          <strong>„Auf dem Marsch ›“</strong> oder <strong>„Einsatzstelle ›“</strong>. Die Uhrzeit wird dabei eingetragen.</li>
+      </ol>
+      <ul>
+        <li>Zurück geht es mit dem Knopf links, z. B. <strong>„‹ Angefordert“</strong>. Die Zeiten der späteren Spalten werden dann gelöscht.</li>
+        <li>Eine verschobene Einheit steht am Ende der neuen Spalte.</li>
+        <li>Zum <strong>Ändern</strong> auf die Einheit tippen. Dort lässt sie sich auch mit <strong>„Entfernen“</strong> aus der Übersicht nehmen.</li>
+        <li>Über jeder Spalte steht die <strong>Summe der Stärken</strong>. Einheiten ohne Stärke zählen nicht mit.</li>
+      </ul>
+      <h3>Taktische Zeichen</h3>
+      <ul>
+        <li>Zur Auswahl stehen die Zeichen für <strong>Einheiten</strong> und <strong>Personen</strong>: THW, Feuerwehr, Rettungswesen, Katastrophenschutz,
+          Wasserrettung, Polizei, Bundeswehr, Zoll und allgemein. Zeichen für Betroffene (z. B. Verletzte) gibt es hier nicht.</li>
+        <li>Die <strong>Suche</strong> geht über alle Kategorien; Treffer der gewählten Kategorie stehen zuerst. Die Kategorie merkt sich die App.</li>
+        <li><strong>„Ohne Zeichen“</strong> trägt die Einheit nur mit Text ein.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="angaben">
+      <h2>3. Angaben zu einer Einheit</h2>
+      <table class="vergleich">
+        <thead><tr><th>Feld</th><th>Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td>Bezeichnung</td><td>wird aus dem Zeichen vorgeschlagen; nötig ist ein Zeichen oder eine Bezeichnung</td></tr>
+          <tr><td>Spalte</td><td>Angefordert, Auf dem Marsch oder Einsatzstelle. Ein Wechsel trägt die passende Zeit ein, wenn sie noch fehlt. So geht auch der
+            direkte Weg von „Angefordert“ zur „Einsatzstelle“; „Abgerückt“ bleibt dann leer.</td></tr>
+          <tr><td>Führer, Unterführer, Helfer</td><td>Stärke. Die Gesamtstärke wird berechnet und unterstrichen, z. B. 1/2/6=<u>9</u></td></tr>
+          <tr><td>Herkunft</td><td>z. B. OV Lehrte</td></tr>
+          <tr><td>Angefordert, Abgerückt, Eingetroffen</td><td>Zeitpunkte, alle änderbar. Angezeigt als „angef.“, „abger.“ und „eingetr.“ mit der Datum-Zeit-Gruppe
+            <code>TThhmmMMMJJ</code>, z. B. 16<strong>1534</strong>DEZ26 – Tag, Uhrzeit (<code>hhmm</code>), Monat, Jahr</td></tr>
+          <tr><td>Bemerkung</td><td>freier Text bis 200 Zeichen, z. B. Auftrag oder Funkrufname</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="karte" id="staende">
+      <h2>4. Stände fertigstellen</h2>
+      <ol>
+        <li><strong>„✔ Fertigstellen“</strong> tippen. Bei Bedarf Datum/Uhrzeit eintragen; leer gilt die jetzige Zeit.</li>
+        <li>Im Dialog mit <strong>„Fertigstellen“</strong> bestätigen. Der Stand bekommt die nächste Nummer.</li>
+      </ol>
+      <ul>
+        <li>Neben dem Knopf steht, ob der Arbeitsstand einem Stand entspricht oder seitdem geändert wurde.</li>
+        <li>Unter <em>Angezeigt</em> lässt sich jeder Stand ansehen. <strong>„Zum Arbeitsstand“</strong> führt zurück.</li>
+        <li><strong>„↺ Als Arbeitsstand übernehmen“</strong> setzt die Übersicht auf den angezeigten Stand zurück. Ist der jetzige Arbeitsstand
+          nicht festgeschrieben, warnt die App, dass er verloren geht.</li>
+        <li>PDF, Link, QR-Code und Übergabe beziehen sich auf das, was gerade angezeigt wird.</li>
+        <li>Über alle Angaben eines Standes wird eine <strong>Prüfsumme (SHA-256)</strong> gebildet. Oben steht
+          <strong>„✓ Prüfsumme in Ordnung“</strong>; wurden gespeicherte oder weitergegebene Daten verändert, erscheint
+          <strong>„⚠ Inhalt verändert“</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="pdf">
+      <h2>5. PDF, Drucken und als Datei weiterschicken</h2>
+      <ul>
+        <li><strong>„⤓ PDF“</strong> speichert die Übersicht als PDF im Format <strong>DIN A4 hoch</strong>, aufgebaut wie die Vorlage.
+          <strong>„⎙ Drucken“</strong> öffnet dieselbe PDF zum Drucken.</li>
+        <li><strong>„↗ PDF teilen …“</strong> (auf Handys und Tablets) öffnet das Teilen-Menü des Geräts – z. B. Messenger, E-Mail,
+          AirDrop oder Nearby Share. Lehnt der Browser das ab, wird die PDF gespeichert.</li>
+        <li>Rechts oben stehen Einsatz, Nummer und Zeit des Standes, unten in jeder Spalte die Summe der Stärken.</li>
+        <li>Passen die Einheiten nicht auf ein Blatt, gibt es weitere („Blatt 1 von 2“). Die Summen stehen auf dem letzten.</li>
+        <li>Vom <strong>Arbeitsstand</strong> gibt es die PDF auch; unten steht dann „ARBEITSSTAND – nicht fertiggestellt“. Bei einem Stand steht dort
+          der Anfang der Prüfsumme.</li>
+        <li>Für einen <strong>leeren Vordruck</strong> zum Ausfüllen von Hand eine neue, leere Übersicht als PDF speichern.</li>
+        <li><strong>Die PDF enthält die Übersicht zusätzlich als Daten</strong> (eingebettete Datei <code>tz-kraefteuebersicht.json</code>). Der
+          Empfänger kann sie deshalb in der App „Kräfteübersicht“ einlesen. Für jeden anderen ist sie ein normaler Ausdruck.</li>
+        <li>Dateiname: <code>Kraefteuebersicht_Hochwasser_Stand2_161534DEZ26.pdf</code> (Einsatz, Stand, Datum/Uhrzeit).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="weitergabe">
+      <h2>6. Link und QR-Code</h2>
+      <table class="vergleich">
+        <thead><tr><th>Weg</th><th>geeignet für</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PDF</strong><br><small>„⤓ PDF“, „↗ PDF teilen …“</small></td>
+            <td>Messenger, E-Mail, AirDrop, USB-Stick; zugleich Ausdruck</td></tr>
+          <tr><td><strong>Link</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>schnell per Messenger oder E-Mail</td></tr>
+          <tr><td><strong>QR-Code</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>Gerät zu Gerät ohne Netz, oder ausgedruckt („QR-Codes als PDF“)</td></tr>
+        </tbody>
+      </table>
+      <p class="hinweis">Alle drei Wege enthalten den vollständigen Stand. Link und QR-Code gibt es nur von einem fertiggestellten Stand.</p>
+      <h3>Senden</h3>
+      <ul>
+        <li>Im Dialog „Link &amp; QR-Code“: <strong>„Link kopieren“</strong>, <strong>„Link teilen …“</strong> (Teilen-Menü des
+          Handys), <strong>„QR-Code als PNG“</strong> (Bild des angezeigten Codes) und <strong>„QR-Codes als PDF“</strong>
+          (alle Codes zum Ausdrucken).</li>
+        <li>Größere Übersichten werden auf <strong>mehrere QR-Codes</strong> verteilt („Code 1 von 3“ – mit ‹ › blättern).
+          Alle Codes nacheinander einlesen.</li>
+        <li>Link und QR-Code verweisen auf <code>https://kraefteuebersicht.tz-lehrte.de/</code>. Die Daten stehen hinter dem „#“ und werden
+          nicht an einen Server übertragen.</li>
+      </ul>
+      <h3>Empfangen</h3>
+      <ul>
+        <li><strong>Link:</strong> einfach öffnen – die Übersicht wird eingelesen.</li>
+        <li><strong>QR-Code:</strong> in der Liste (☰ auf dem Handy) <strong>„▦ QR-Code einlesen“</strong> →
+          <strong>„Kamera starten“</strong> oder <strong>„Foto/Bild wählen“</strong> (Foto oder Screenshot eines Codes), dann „Übernehmen“.</li>
+        <li><strong>PDF oder Sicherungsdatei:</strong> in der Liste <strong>„⤒ Übersicht einlesen (PDF/Datei)“</strong>.</li>
+        <li><strong>Handy als Scanner (PC ohne Kamera):</strong> Am PC „▦ QR-Code einlesen“ → <strong>„📱 Handy als Scanner“</strong>.
+          Den angezeigten Code mit der Kamera des Smartphones scannen; die App öffnet sich dort als <strong>„Scanner für PC“</strong>.
+          Jeder QR-Code, den das Handy dann liest, wird an den PC übertragen. Mit <strong>„Beenden“</strong> (Handy) bzw.
+          <strong>„Verbindung beenden“</strong> (PC) wird getrennt.
+          <br><small>Für den Verbindungsaufbau brauchen PC und Handy Internet; vermittelt wird über den öffentlichen Dienst PeerJS.
+          Die Inhalte gehen verschlüsselt von Gerät zu Gerät.</small></li>
+      </ul>
+      <h3>Was beim Einlesen passiert</h3>
+      <ul>
+        <li>Ist die Übersicht noch nicht auf dem Gerät, wird sie angelegt. Dort kann gleich weitergearbeitet werden.</li>
+        <li>Ist sie schon da, wird der Stand ergänzt. Ist er neuer und der Arbeitsstand hier festgeschrieben, wird er auch zum neuen Arbeitsstand.</li>
+        <li><strong>Änderungen, die hier noch nicht festgeschrieben sind, werden nie überschrieben.</strong> Der eingelesene Stand wird dann nur
+          angezeigt und kann mit „↺ Als Arbeitsstand übernehmen“ eingesetzt werden. Änderungen zweier Geräte werden nicht zusammengeführt.</li>
+        <li>Arbeiten zwei Geräte an derselben Übersicht weiter, zählt jedes die Stände für sich. Nummern können dann doppelt vorkommen; die Zeit unterscheidet sie.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="lagekarte">
+      <h2>7. Übergabe an die Lagekarte</h2>
+      <p><strong>Noch nicht verfügbar:</strong> Die App „Lagekarte“ gibt es noch nicht. <strong>„→ An Lagekarte übergeben“</strong> und
+        <strong>„⇆ Mit Lagekarte verbinden“</strong> sind deshalb gestrichelt umrandet und zeigen nur einen Hinweis. Bis dahin Übersichten als PDF sichern.
+        Sobald es die Lagekarte gibt, ist der Ablauf wie folgt vorgesehen.</p>
+      <h3>Auf demselben Gerät: „→ An Lagekarte übergeben“</h3>
+      <ul>
+        <li>Ist die Lagekarte <strong>bereits in einem Tab geöffnet</strong>, geht die Übersicht in diesen Tab.</li>
+        <li>Ist sie <strong>nicht geöffnet</strong>, öffnet sie sich in einem neuen Tab. Beim nächsten Mal wird dieser Tab wiederverwendet.</li>
+        <li>Übergeben wird nur ein fertiggestellter Stand.</li>
+      </ul>
+      <h3 id="anderes-geraet">Auf einem anderen Gerät: „⇆ Mit Lagekarte verbinden“</h3>
+      <p>Läuft die Lagekarte auf einem anderen PC, werden beide Apps einmal mit einem kurzen Code verbunden. Danach geht
+        die Übersicht mit „→ An Lagekarte übergeben“ direkt dorthin. Beide Geräte brauchen Internet; ohne Internet siehe <a href="#ohne-internet">unten</a>.</p>
+      <ol>
+        <li>In der Lagekarte auf dem anderen Gerät <strong>„⇆ Geräte verbinden“</strong> tippen (auf dem Handy unter ☰). Dort erscheint ein
+          Code mit 6 Zeichen, z. B. <code>K7M-4PX</code>. Er gilt 10 Minuten und für eine Verbindung.</li>
+        <li>Hier <strong>„⇆ Mit Lagekarte verbinden“</strong> tippen, den Code und einen Namen für dieses Gerät eingeben
+          (z. B. „PC Funk“) und <strong>„Verbinden“</strong> tippen.</li>
+        <li>In der Lagekarte <strong>„Zulassen“</strong> tippen. Der Knopf hier heißt dann <strong>„⇆ Lagekarte verbunden“</strong>.</li>
+        <li><strong>„→ An Lagekarte übergeben“</strong> legt die Übersicht jetzt in den <strong>Posteingang</strong> der anderen
+          Lagekarte. Die App meldet, wenn sie dort angekommen ist.</li>
+      </ol>
+      <ul>
+        <li>Der Code ist nur einmal nötig. Danach verbindet sich die App von selbst wieder, auch nach dem Neuladen, solange die
+          Lagekarte auf dem anderen Gerät geöffnet ist.</li>
+        <li>Steht dort <strong>„⇆ Lagekarte nicht erreichbar“</strong>, wurde nichts übergeben. Über den Knopf öffnet sich ein Fenster mit dem
+          Grund, <strong>„Erneut versuchen“</strong>, <strong>„Auf diesem Gerät übergeben“</strong> (wie oben beschrieben) und
+          <strong>„Verbindung trennen“</strong>. <strong>„Schließen“</strong> ändert nichts an der Verbindung.</li>
+        <li>Jede TZ-App wird einzeln verbunden, auch wenn mehrere auf demselben Gerät laufen.</li>
+      </ul>
+      <p class="hinweis">Für den Verbindungsaufbau wird der öffentliche Dienst PeerJS verwendet. Die Inhalte gehen verschlüsselt von Gerät zu
+        Gerät, im selben WLAN in der Regel direkt, sonst über einen Relais-Server.</p>
+      <h3 id="ohne-internet">Kein Internet: „Ohne Internet koppeln“</h3>
+      <p>Sind beide Geräte im selben WLAN, geht es auch ohne Internet. Statt des kurzen Codes wird dann auf jedem Gerät einmal ein
+        QR-Code oder eine Datei des anderen eingelesen.</p>
+      <ol>
+        <li>Hier „⇆ Mit Lagekarte verbinden“ tippen, einen Namen für dieses Gerät eingeben und <strong>„Ohne Internet koppeln“</strong> tippen. Es
+          erscheint ein QR-Code; <strong>„⤓ Als Datei speichern“</strong> legt denselben Code als Datei ab, z. B. auf einen USB-Stick.
+          Die App ab jetzt geöffnet lassen.</li>
+        <li>In der Lagekarte „⇆ Geräte verbinden“ und „Ohne Internet koppeln“ tippen und den Code dort einlesen. Sie zeigt eine
+          <strong>Antwort</strong>, ebenfalls als QR-Code und Datei.</li>
+        <li>Die Antwort hier bei Schritt 2 einlesen, innerhalb von 10 Minuten. Danach steht die Verbindung, und „→ An Lagekarte übergeben“ legt
+          die Übersicht in den Posteingang.</li>
+      </ol>
+      <p>Einlesen geht auf drei Wegen:</p>
+      <ul>
+        <li><strong>„📷 Kamera starten“</strong> und den QR-Code vor die Kamera halten (<strong>„■ Kamera stoppen“</strong> beendet sie). Ein
+          Smartphone am USB-Kabel geht auch, wenn der PC es als Kamera erkennt.</li>
+        <li><strong>„🗎 Datei oder Bild wählen“</strong>: die Kopplungsdatei, z. B. vom USB-Stick, oder ein Foto des QR-Codes.</li>
+        <li><strong>Handscanner</strong> für QR-Codes: in das Feld tippen und scannen.</li>
+      </ul>
+      <ul>
+        <li>Die Verbindung gilt, bis eine der beiden Apps neu geladen oder geschlossen wird. Danach neu koppeln. Der Browser fragt deshalb
+          vor dem Neuladen nach.</li>
+        <li>Das WLAN muss Verbindungen zwischen Geräten erlauben; Gastnetze sperren sie oft.</li>
+        <li>Beide Apps müssen vorher einmal mit Internet geöffnet worden sein, damit sie ohne Internet starten.</li>
+        <li><strong>„Neu beginnen“</strong> erzeugt einen neuen Code; der alte gilt dann nicht mehr.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="liste">
+      <h2>8. Mehrere Übersichten, Sicherung, Löschen</h2>
+      <ul>
+        <li>Oben rechts legt <strong>„+ Neue Übersicht“</strong> eine weitere Übersicht an, z. B. für einen anderen Einsatz.</li>
+        <li>Links (auf dem Handy über <strong>☰</strong>) stehen alle Übersichten auf dem Gerät, die zuletzt bearbeitete oben; antippen zum Öffnen.
+          Die Zahl nennt die Einheiten im Arbeitsstand. Übersichten von anderen Geräten sind oben mit „Eingelesen“ gekennzeichnet.</li>
+        <li><strong>„⤓ Alle als Datei sichern“</strong> speichert alle Übersichten mit allen Ständen in einer Datei; einlesen über
+          „⤒ Übersicht einlesen (PDF/Datei)“.</li>
+        <li><strong>„Vom Gerät löschen“</strong> entfernt die geöffnete Übersicht mit allen Ständen von diesem Gerät (nach Rückfrage; dort kann mit
+          <strong>„PDF sichern“</strong> vorher noch die PDF der angezeigten Fassung gespeichert werden). Weitergegebene Fassungen bleiben erhalten.</li>
+        <li><strong>„← Alle Apps“</strong> führt zur Übersicht der TZ-Apps, <strong>„Anleitung“</strong> (auf dem Handy „?“)
+          zu dieser Seite.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="darstellung">
+      <h2>9. Darstellung hell/dunkel</h2>
+      <p>Oben im Kopf schaltet der Knopf <strong>„Darstellung: Automatisch“</strong> (auf dem Handy nur das Symbol) bei jedem
+        Tippen weiter: <strong>Automatisch → Hell → Dunkel</strong> → Automatisch …</p>
+      <ul>
+        <li><strong>Automatisch</strong> (Standard) übernimmt die Systemeinstellung des Geräts bzw. Browsers.</li>
+        <li>Die Wahl bleibt auf dem Gerät gespeichert und gilt auch für Anleitung und Impressum.</li>
+        <li>PDF und Ausdruck sehen immer gleich aus: schwarz auf weiß mit farbigen Zeichen.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="wichtig">
+      <h2>10. Wichtig zu wissen</h2>
+      <ul>
+        <li>Die Daten liegen <strong>nur im Browser dieses Geräts</strong>. Werden die Browserdaten gelöscht oder wird im
+          privaten Modus gearbeitet, sind sie weg. Deshalb wichtige Übersichten als PDF sichern.</li>
+        <li>Datum und Uhrzeit kommen von der Uhr des Geräts – sie sollte richtig gehen.</li>
+        <li>In der PDF stehen nur Zeichen, die die Standardschrift kennt; z. B. Emojis werden durch „?“ ersetzt. Ein sehr langer Einsatzname wird
+          dort verkleinert und notfalls gekürzt.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <a href="./">Kräfteübersicht</a> ·
+    <a href="https://github.com/lukas2138/tz-app-kraefteuebersicht" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>
