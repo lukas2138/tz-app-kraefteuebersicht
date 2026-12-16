@@ -1,6 +1,6 @@
 // PDF nach der Vorlage „Kräfteübersicht“ (DIN A4 hoch) mit pdf-lib – Vektoren und durchsuchbarer Text.
 // Aufteilung, Linien und Überschriften stammen aus der Vorlage (Bild 487 × 656 px, Rahmen 470 px breit): Titelzeile, darunter die
-// Spalten „Angefordert“, „Auf dem Marsch“ (breiter) und „Einsatzstelle“ (unterstrichen). Zusätzlich stehen rechts in der Titelzeile
+// Spalten „Angefordert“, „Auf dem Marsch“ (breiter) und „Einsatzstelle“. In der Vorlage ist nur „Einsatzstelle“ unterstrichen, hier alle drei. Zusätzlich stehen rechts in der Titelzeile
 // Einsatz und Stand und unten in jeder Spalte die Summe der Stärken.
 // Die Daten werden als Datei „tz-kraefteuebersicht.json“ eingebettet (siehe pdfdaten.ts).
 // Eine leere Übersicht ergibt einen leeren Vordruck zum Ausfüllen von Hand.
@@ -269,8 +269,8 @@ function vordruck(z: Zeichner, s: Stand, leer: boolean, jetzt: Date): void {
   for (const sp of SPALTEN) {
     const [l, r] = GRENZEN[sp];
     z.textMitte(SPALTE_NAME[sp] + ':', (l + r) / 2, TITEL_U + 19, 13, true);
+    z.linie(l + 9, TITEL_U + 24, r - 9, TITEL_U + 24, 0.8);
   }
-  z.linie(GRENZEN.e[0] + 9, TITEL_U + 24, GRENZEN.e[1] - 9, TITEL_U + 24, 0.8);
 }
 
 export interface PdfErgebnis {

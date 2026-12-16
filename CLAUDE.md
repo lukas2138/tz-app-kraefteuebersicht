@@ -18,7 +18,8 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
 - Link und QR-Code verwenden die feste Adresse `https://kraefteuebersicht.tz-lehrte.de/` (`src/codec.ts`, `APP_ADRESSE`).
 - Vom Nutzer entschieden: Layout nach der Vorlage „Kräfteübersicht“, DIN A4 hoch; „Einsatzstelle“ ist eine Spalte ohne Unterteilung; je Einheit
   Stärke, Zeitpunkte, Herkunft, Bemerkung; Arbeitsstand laufend änderbar, festgeschriebene Stände unveränderlich; Daten bleiben lokal.
-- Ergänzt gegenüber der Vorlage: Einsatz und Stand rechts in der Titelzeile (beim Arbeitsstand mit der Zeit der PDF-Erstellung), Summe der Stärken unten in jeder Spalte.
+- Ergänzt gegenüber der Vorlage: Einsatz und Stand rechts in der Titelzeile (beim Arbeitsstand mit der Zeit der PDF-Erstellung), Summe der Stärken unten in jeder Spalte,
+  Unterstrich bei allen drei Spaltenüberschriften (Vorlage: nur „Einsatzstelle“).
 - Schreibweise der Stärke (`F/UF/H=Gesamt`, Gesamt unterstrichen) und Kennungen der Zeichen sind wie in tz-app-schadenkonten.
 - Die Kräfteübersicht führt nur die eigene und unterstellte Einheiten; übergeordnete Führungsstellen gehören in die geplante Führungsharke.
 - `src/pdfdaten.ts` ist gleichlautend mit tz-app-meldung; der Name der eingebetteten Datei steht in `src/codec.ts`.
