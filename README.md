@@ -13,7 +13,7 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
 - **Drei Spalten wie Vorlage**; Einheiten per Knopfdruck weitersetzen, der Zeitpunkt wird dabei eingetragen.
 - **Je Einheit**: taktisches Zeichen, Bezeichnung, Stärke (`F/UF/H=Gesamt`), Herkunft, Zeitpunkte (angefordert, abgerückt, eingetroffen), Bemerkung.
   Summe der Stärken je Spalte.
-- **382 taktische Zeichen** für Einheiten und Personen mit Suche und Kategorien.
+- **378 taktische Zeichen** für Einheiten und Personen mit Suche und Kategorien.
 - **Arbeitsstand und Stände**: laufend änderbar; „Fertigstellen“ schreibt den jetzigen Stand mit Datum/Uhrzeit und Prüfsumme (SHA-256) fest.
 - **PDF** (DIN A4 hoch, Vektoren) nach Vorlage, bei vielen Einheiten mehrere Blätter. Sie enthält die Daten als eingebettete Datei
   `tz-kraefteuebersicht.json` und lässt sich wieder einlesen.

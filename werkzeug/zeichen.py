@@ -34,8 +34,9 @@ BETROFFENE = {'Verletzte_Person', 'Verschüttete_Person', 'Vermisste_Person', 'T
               'Zu_transportierende_Person', 'Transportierte_Person'}
 # Einheiten, die es in dieser Form nicht mehr gibt, und ihre Führungskräfte
 ENTFALLEN = {'THW_Einheiten/' + n for n in ('1._Bergungsgruppe', '1._Bergungsgruppe_ASH', '1._Bergungsgruppe_EGS',
-                                            '2._Bergungsgruppe', '2._Bergungsgruppe_A', '2._Bergungsgruppe_B')}
-ENTFALLEN |= {'THW_Personen/' + n for n in ('Gruppenführer_B_1', 'Gruppenführer_B_2', 'Truppführer_B_1', 'Truppführer_B_2')}
+                                            '2._Bergungsgruppe', '2._Bergungsgruppe_A', '2._Bergungsgruppe_B',
+                                            'FGr_Beleuchtung', 'FGr_Beleuchtung_A', 'FGr_Beleuchtung_B')}
+ENTFALLEN |= {'THW_Personen/' + n for n in ('Gruppenführer_B_1', 'Gruppenführer_B_2', 'Truppführer_B_1', 'Truppführer_B_2', 'Gruppenführer_Bel')}
 
 schrift_text = (QUELLE / 'fonts/roboto_slab_bold.j2').read_text()
 schrift = TTFont(io.BytesIO(base64.b64decode(re.search(r'base64,\s*([A-Za-z0-9+/=]+)', schrift_text).group(1))))

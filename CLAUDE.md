@@ -30,7 +30,7 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
 `src/zeichen.json` wird mit `werkzeug/zeichen.py` aus einem Klon von
 [jonas-koeritz/Taktische-Zeichen](https://github.com/jonas-koeritz/Taktische-Zeichen) erzeugt und nicht von Hand geändert. Die Kennungen stehen in
 gespeicherten und weitergegebenen Daten: vorhandene nicht umbenennen. Nicht übernommene Zeichen stehen im Skript unter
-`BETROFFENE` und `ENTFALLEN` (1. und 2. Bergungsgruppe samt Gruppen- und Truppführern). Fehlt ein Zeichen, wird die Einheit nur mit Text gezeigt.
+`BETROFFENE` und `ENTFALLEN` (1. und 2. Bergungsgruppe, FGr Beleuchtung, jeweils samt Führungskräften). Fehlt ein Zeichen, wird die Einheit nur mit Text gezeigt.
 
 ## Schnittstelle zur App Führungsharke (`tz-app-fuehrungsharke`, Issue #7)
 
