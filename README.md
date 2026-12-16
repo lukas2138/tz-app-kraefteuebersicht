@@ -19,7 +19,8 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
   `tz-kraefteuebersicht.json` und lässt sich wieder einlesen.
 - **Weitergabe**: PDF teilen (Teilen-Menü), Link, QR-Code (mehrteilig bei vielen Einheiten), QR-Codes als PDF, Handy als QR-Scanner für den PC.
 - **Übergabe an die Führungsharke** (`tz-app-fuehrungsharke`) auf demselben Gerät; die Einheiten werden dort ausgewählt und eingeordnet.
-- **Übergabe an die Lagekarte** (`tz-app-lagekarte`): vorbereitet, aber **noch nicht verfügbar**, weil es die App noch nicht gibt (Issue #2).
+- **Übergabe an die Lagekarte** (`tz-app-lagekarte`): auf demselben Gerät, auf einem anderen Gerät mit kurzem Code und ohne Internet per QR-Code, Datei
+  oder Handscanner.
 - Helles/dunkles Layout, offline-fähig (PWA), Sicherung aller Übersichten als Datei.
 
 ## Aufbau
@@ -40,7 +41,7 @@ In den Repository-Einstellungen muss unter *Settings → Pages → Source* „Gi
 | `src/pdf.ts` | PDF nach Vorlage (A4 hoch) mit pdf-lib |
 | `src/pdfdaten.ts` | Daten in der PDF einbetten/auslesen (gleichlautend mit tz-app-meldung) |
 | `src/codec.ts` | Link/QR-Kodierung, Datei |
-| `src/lagekarte.ts` | Übergabe an die Lagekarte (postMessage), Schalter `LAGEKARTE_VORHANDEN` |
+| `src/lagekarte.ts` | Übergabe an die Lagekarte (postMessage) |
 | `src/fuehrungsharke.ts` | Übergabe an die Führungsharke (postMessage) |
 | `src/kopplung.ts`, `src/geraete.ts` | Verbindung zur Lagekarte auf einem anderen Gerät (PeerJS/WebRTC) |
 | `src/offline.ts`, `src/codeaustausch.ts` | Kopplung ohne Internet |

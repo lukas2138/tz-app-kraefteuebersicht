@@ -336,8 +336,6 @@ button.einheit-inhalt:hover { background: var(--hover); }
 @media (max-width: 1100px) {
   .tafel { grid-template-columns: minmax(0, 1fr); }
 }
-/* Übergabe an die Lagekarte, solange es die App noch nicht gibt */
-.knopf.wartet { color: var(--grau); border-style: dashed; }
 
 /* Geräte verbinden – wie in den TZ-Apps mit Verbindung zum Einsatztagebuch */
 .koppel-code { display: grid; gap: .4rem; justify-items: center; border: 1px solid var(--linie); border-radius: var(--radius); padding: .8rem; }
