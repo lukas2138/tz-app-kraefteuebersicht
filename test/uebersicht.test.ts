@@ -177,6 +177,10 @@ describe('Taktische Zeichen', () => {
     expect(zeichen('Personen/Verletzte_Person')).toBeNull();
     expect(zeichenSvg(ZEICHEN[0] as (typeof ZEICHEN)[number])).toContain('<path');
   });
+  it('keine 1. und 2. Bergungsgruppe, die Bergungsgruppe bleibt', () => {
+    expect(ZEICHEN.filter((z) => /\/[12]\._Bergungsgruppe/.test(z.id))).toEqual([]);
+    expect(suchen('bergungsgruppe', 'THW_Einheiten').map((z) => z.n)).toEqual(['Bergungsgruppe', 'Bergungsgruppe ASH', 'Bergungsgruppe EGS']);
+  });
   it('jedes Zeichen lässt sich in die PDF zeichnen', async () => {
     const einheiten = ZEICHEN.map((z, i) => einheit({ id: `z${i}`, z: z.id, name: z.n }));
     expect((await pdfErzeugen(arbeitsstand(neu({ einheiten })))).blaetter).toBeGreaterThan(5);
