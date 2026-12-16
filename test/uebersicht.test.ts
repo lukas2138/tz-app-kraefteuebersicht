@@ -177,8 +177,8 @@ describe('Taktische Zeichen', () => {
     expect(zeichen('Personen/Verletzte_Person')).toBeNull();
     expect(zeichenSvg(ZEICHEN[0] as (typeof ZEICHEN)[number])).toContain('<path');
   });
-  it('keine 1. und 2. Bergungsgruppe, die Bergungsgruppe bleibt', () => {
-    expect(ZEICHEN.filter((z) => /\/[12]\._Bergungsgruppe/.test(z.id))).toEqual([]);
+  it('keine 1. und 2. Bergungsgruppe und keine Führungskräfte davon, die Bergungsgruppe bleibt', () => {
+    expect(ZEICHEN.filter((z) => /\/[12]\._Bergungsgruppe|_B_[12]$/.test(z.id))).toEqual([]);
     expect(suchen('bergungsgruppe', 'THW_Einheiten').map((z) => z.n)).toEqual(['Bergungsgruppe', 'Bergungsgruppe ASH', 'Bergungsgruppe EGS']);
   });
   it('jedes Zeichen lässt sich in die PDF zeichnen', async () => {
