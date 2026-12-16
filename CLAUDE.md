@@ -21,7 +21,7 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
 - Ergänzt gegenüber der Vorlage: Einsatz und Stand rechts in der Titelzeile (beim Arbeitsstand mit der Zeit der PDF-Erstellung), Summe der Stärken unten in jeder Spalte,
   Unterstrich bei allen drei Spaltenüberschriften (Vorlage: nur „Einsatzstelle“).
 - Schreibweise der Stärke (`F/UF/H=Gesamt`, Gesamt unterstrichen) und Kennungen der Zeichen sind wie in tz-app-schadenkonten.
-- Die Kräfteübersicht führt nur die eigene und unterstellte Einheiten; übergeordnete Führungsstellen gehören in die geplante Führungsharke.
+- Die Kräfteübersicht führt nur die eigene und unterstellte Einheiten; übergeordnete Führungsstellen gehören in die Führungsharke (tz-app-fuehrungsharke).
 - `src/pdfdaten.ts` ist gleichlautend mit tz-app-meldung; der Name der eingebetteten Datei steht in `src/codec.ts`.
 - Beim Einlesen werden nicht festgeschriebene Änderungen nie überschrieben (`zusammenfuehren` in `src/uebersicht.ts`).
 
@@ -31,6 +31,16 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
 [jonas-koeritz/Taktische-Zeichen](https://github.com/jonas-koeritz/Taktische-Zeichen) erzeugt und nicht von Hand geändert. Die Kennungen stehen in
 gespeicherten und weitergegebenen Daten: vorhandene nicht umbenennen. Nicht übernommene Zeichen stehen im Skript unter
 `BETROFFENE` und `ENTFALLEN` (1. und 2. Bergungsgruppe samt Gruppen- und Truppführern). Fehlt ein Zeichen, wird die Einheit nur mit Text gezeigt.
+
+## Schnittstelle zur App Führungsharke (`tz-app-fuehrungsharke`, Issue #7)
+
+Hier gesendet (`src/fuehrungsharke.ts`), dort empfangen. Änderungen immer in beiden Repos; das gilt auch für den Aufbau von `tz-kraefteuebersicht.json`
+(`src/typen.ts`) und die Kurzform in Link und QR-Code (`kompakt` in `src/codec.ts`), weil die Führungsharke beides liest.
+
+- Neuer Tab: `https://fuehrungsharke.tz-lehrte.de/#kraefteuebersicht-empfang`. Die Führungsharke meldet `{ art: 'tz-fuehrungsharke-bereit' }`,
+  erhält `{ art: 'tz-kraefteuebersicht', name, pdf }` und antwortet `{ art: 'tz-fuehrungsharke-ergebnis', ok, text }`.
+- Bereits geöffneter Tab: unsichtbares iframe `bruecke.html` der Führungsharke (Nachrichten siehe Kopf von `src/fuehrungsharke.ts`).
+- Übergeben wird die angezeigte Fassung, auch der Arbeitsstand. `Einheit.id` muss gleich bleiben: daran erkennt die Führungsharke Einheiten wieder.
 
 ## Schnittstelle zur App Lagekarte (`tz-app-lagekarte`, noch nicht vorhanden, Issue #2)
 
@@ -44,5 +54,6 @@ beide Knöpfe zeigen dann nur einen Hinweis.
   `window.opener`, erhält `{ art: 'tz-kraefteuebersicht', name, pdf }` und antwortet `{ art: 'tz-lagekarte-ergebnis', ok, text }`.
 - Bereits geöffneter Tab: unsichtbares iframe `bruecke.html` der Lagekarte. Nachrichten: `tz-lagekarte-suchen`, `tz-kraefteuebersicht` →
   `tz-lagekarte-bruecke-bereit`, `tz-lagekarte-tabs`, `tz-lagekarte-ergebnis`, `tz-lagekarte-keiner`.
-- Anderes Gerät: `src/kopplung.ts` und `src/offline.ts` wie in tz-app-memo, hier mit `kraefteuebersicht` an zweiter Stelle in `APP_NAME`.
+- Anderes Gerät: `src/kopplung.ts` und `src/offline.ts` wie in tz-app-memo, hier mit `kraefteuebersicht` an zweiter Stelle in `APP_NAME`
+  (dritte Stelle: `fuehrungsharke` in tz-app-fuehrungsharke).
   Die Lagekarte muss die Liste in dieser Reihenfolge übernehmen, weil `offline.ts` die Stelle überträgt. Weitere Quellen nur hinten anfügen.

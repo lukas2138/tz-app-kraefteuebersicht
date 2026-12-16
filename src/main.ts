@@ -1,6 +1,7 @@
 import './style.css';
 import { PDF_DATEN_KRAEFTE, TeileSammler, dateiInhalt, dateiLesen, linkFuer, lesen, qrInhalte, type Teil } from './codec';
 import { empfangen, scannerAdresse, scannerKennungAusAdresse, verbinden, type Empfaenger, type Sender } from './fernscanner';
+import { HARKE_ADRESSE, HARKE_FENSTER, HarkeBruecke, anHarkeUebergeben } from './fuehrungsharke';
 import { lagekarteGeraet } from './geraete';
 import { LAGEKARTE_ADRESSE, LAGEKARTE_FENSTER, LAGEKARTE_VORHANDEN, LagekarteBruecke, NOCH_NICHT, anLagekarteUebergeben } from './lagekarte';
 import { dateiName, pdfErzeugen } from './pdf';
@@ -196,6 +197,7 @@ function standRendern(): void {
   const teilen = $<HTMLButtonElement>('btn-teilen');
   teilen.disabled = !fertig;
   teilen.title = fertig ? '' : ERST_FERTIG;
+  harkeKnopfZeigen();
   karteKnopfZeigen();
   teilenVorbereiten();
   listeRendern();
@@ -729,6 +731,47 @@ btnQrPdf.addEventListener('click', () =>
     herunterladen(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' }), dateiName(qrStand ?? ausgabe(), '_QR-Codes.pdf'));
   })
 );
+
+// ---------- Übergabe an die Führungsharke (Issue #7) ----------
+
+const btnHarke = $<HTMLButtonElement>('btn-harke');
+const harke = new HarkeBruecke(() => harkeKnopfZeigen());
+
+function harkeKnopfZeigen(): void {
+  const tab = harke.tabs[0];
+  btnHarke.disabled = !ausgabe().einheiten.length;
+  btnHarke.title = btnHarke.disabled
+    ? 'Bitte zuerst eine Einheit eintragen.'
+    : tab
+      ? `Die Führungsharke ist bereits geöffnet${tab.einsatz ? ` („${tab.einsatz}“)` : ''} – die Einheiten gehen in diesen Tab.`
+      : 'Öffnet die Führungsharke in einem neuen Tab.';
+}
+
+function harkeUebergeben(): void {
+  const s = ausgabe();
+  const pdf = (): Promise<Uint8Array> => pdfErzeugen(s, aktiv.geaendert).then((r) => r.bytes);
+  if (harke.vorhanden) {
+    void mitKnopf(btnHarke, async () => {
+      melden('Einheiten werden an die geöffnete Führungsharke übergeben …');
+      const r = await harke.senden(await pdf());
+      if (r) melden((r.ok ? '✓ ' : '⚠ ') + r.text + (r.ok ? ' Sie ist bereits in einem Tab geöffnet – bitte dorthin wechseln.' : ''), 10000);
+      else melden('Die Führungsharke ist nicht mehr geöffnet. Bitte noch einmal „→ An Führungsharke übergeben“ tippen – sie öffnet sich dann neu.', 8000);
+    });
+    return;
+  }
+  // Fenster direkt im Klick öffnen, sonst blockiert der Browser das Pop-up
+  const w = window.open(HARKE_ADRESSE + '#kraefteuebersicht-empfang', HARKE_FENSTER);
+  if (!w) {
+    fehler(new Error('Die Führungsharke konnte nicht geöffnet werden (Pop-up blockiert?). Alternativ die PDF speichern und dort einlesen.'));
+    return;
+  }
+  void mitKnopf(btnHarke, async () => {
+    melden('Führungsharke wird geöffnet …');
+    const r = await anHarkeUebergeben(w, pdf().then((bytes) => ({ name: dateiName(s, '.pdf'), bytes })));
+    melden((r.ok ? '✓ ' : '⚠ ') + r.text, 8000);
+  });
+}
+btnHarke.addEventListener('click', harkeUebergeben);
 
 // ---------- Übergabe an die Lagekarte ----------
 

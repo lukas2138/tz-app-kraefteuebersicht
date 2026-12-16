@@ -18,6 +18,7 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
 - **PDF** (DIN A4 hoch, Vektoren) nach Vorlage, bei vielen Einheiten mehrere Blätter. Sie enthält die Daten als eingebettete Datei
   `tz-kraefteuebersicht.json` und lässt sich wieder einlesen.
 - **Weitergabe**: PDF teilen (Teilen-Menü), Link, QR-Code (mehrteilig bei vielen Einheiten), QR-Codes als PDF, Handy als QR-Scanner für den PC.
+- **Übergabe an die Führungsharke** (`tz-app-fuehrungsharke`) auf demselben Gerät; die Einheiten werden dort ausgewählt und eingeordnet.
 - **Übergabe an die Lagekarte** (`tz-app-lagekarte`): vorbereitet, aber **noch nicht verfügbar**, weil es die App noch nicht gibt (Issue #2).
 - Helles/dunkles Layout, offline-fähig (PWA), Sicherung aller Übersichten als Datei.
 
@@ -40,6 +41,7 @@ In den Repository-Einstellungen muss unter *Settings → Pages → Source* „Gi
 | `src/pdfdaten.ts` | Daten in der PDF einbetten/auslesen (gleichlautend mit tz-app-meldung) |
 | `src/codec.ts` | Link/QR-Kodierung, Datei |
 | `src/lagekarte.ts` | Übergabe an die Lagekarte (postMessage), Schalter `LAGEKARTE_VORHANDEN` |
+| `src/fuehrungsharke.ts` | Übergabe an die Führungsharke (postMessage) |
 | `src/kopplung.ts`, `src/geraete.ts` | Verbindung zur Lagekarte auf einem anderen Gerät (PeerJS/WebRTC) |
 | `src/offline.ts`, `src/codeaustausch.ts` | Kopplung ohne Internet |
 | `src/fernscanner.ts`, `src/qr.ts`, `src/qrleser.ts` | Handy als Scanner, QR-Codes erzeugen und lesen |
@@ -54,6 +56,7 @@ npm run build      # Typprüfung + Tests + Build nach dist/
 ```
 
 Für einen lokalen Test der Übergabe: `VITE_LAGEKARTE_ADRESSE=http://localhost:5174/ npm run dev` (gibt die Übergabe frei).
+Adresse der Führungsharke für einen lokalen Test: `VITE_HARKE_ADRESSE=http://localhost:5175/`.
 
 Taktische Zeichen aktualisieren: `python3 werkzeug/zeichen.py <Klon von jonas-koeritz/Taktische-Zeichen>` (braucht `fonttools` und `brotli`).
 

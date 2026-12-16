@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PDF_DATEN_KRAEFTE, TeileSammler, dateiInhalt, dateiLesen, lesen, linkFuer, qrInhalte } from '../src/codec';
+import { HARKE_ADRESSE, harkeHerkunftErlaubt } from '../src/fuehrungsharke';
 import { SEITE, dateiName, pdfErzeugen, umbrechen } from '../src/pdf';
 import { datenAuslesen } from '../src/pdfdaten';
 import { normalisieren, type Einheit, type Stand, type Uebersicht } from '../src/typen';
@@ -199,5 +200,13 @@ describe('Fremde Daten', () => {
     expect(u?.einheiten).toHaveLength(1);
     expect(u?.einheiten[0]).toMatchObject({ spalte: 'a', za: '', st: ['', '123', '4'] });
     expect(u?.staende).toEqual([]);
+  });
+});
+
+describe('Übergabe an die Führungsharke', () => {
+  it('nimmt Antworten nur von deren Adressen an', () => {
+    expect(HARKE_ADRESSE).toBe('https://fuehrungsharke.tz-lehrte.de/');
+    expect(harkeHerkunftErlaubt('https://fuehrungsharke.tz-lehrte.de')).toBe(true);
+    for (const o of ['https://example.org', 'http://fuehrungsharke.tz-lehrte.de', 'https://lagekarte.tz-lehrte.de', 'null']) expect(harkeHerkunftErlaubt(o), o).toBe(false);
   });
 });
