@@ -251,7 +251,7 @@ function eintrag(z: Zeichner, b: Block, x: number, y: number): void {
 }
 
 /** Rahmen, Titelzeile und Spaltenköpfe der Vorlage */
-function vordruck(z: Zeichner, s: Stand, leer: boolean): void {
+function vordruck(z: Zeichner, s: Stand, leer: boolean, jetzt: Date): void {
   z.rahmen(0, 0, RAHMEN.b, RAHMEN.h, 2.4);
   z.linie(0, TITEL_U, RAHMEN.b, TITEL_U, 2.4);
   for (const sp of ['m', 'e'] as const) z.linie(GRENZEN[sp][0], TITEL_U, GRENZEN[sp][0], RAHMEN.h, 2);
@@ -264,7 +264,7 @@ function vordruck(z: Zeichner, s: Stand, leer: boolean): void {
       const g = z.passend(einsatz, platz, 12, 8, true);
       z.textRechts(z.gekuerzt(einsatz, platz, g, true), rechts, 18, g, true);
     }
-    z.textRechts(s.h ? `Stand ${s.nr}: ${taktisch(s.zeit)}` : 'Arbeitsstand', rechts, TITEL_U - 9, 10);
+    z.textRechts(s.h ? `Stand ${s.nr}: ${taktisch(s.zeit)}` : `Arbeitsstand: ${taktisch(jetzt)}`, rechts, TITEL_U - 9, 10);
   }
   for (const sp of SPALTEN) {
     const [l, r] = GRENZEN[sp];
@@ -283,8 +283,8 @@ async function schriftenEinbetten(doc: PDFDocument): Promise<Schriften> {
   return { n, b, zeichen: new Set(n.getCharacterSet()) };
 }
 
-/** `ersatzZeit`: Zeitangabe der Datei, solange der Stand nicht festgeschrieben ist */
-export async function pdfErzeugen(s: Stand, ersatzZeit = new Date().toISOString()): Promise<PdfErgebnis> {
+/** `ersatzZeit`: Zeitangabe der Datei, solange der Stand nicht festgeschrieben ist; `jetzt`: steht beim Arbeitsstand rechts oben */
+export async function pdfErzeugen(s: Stand, ersatzZeit = new Date().toISOString(), jetzt = new Date()): Promise<PdfErgebnis> {
   const doc = await PDFDocument.create();
   const schriften = await schriftenEinbetten(doc);
   const leer = !s.einheiten.length && !s.einsatz.trim();
@@ -293,7 +293,7 @@ export async function pdfErzeugen(s: Stand, ersatzZeit = new Date().toISOString(
 
   for (let i = 0; i < blaetter; i++) {
     const z = new Zeichner(doc.addPage([SEITE.b, SEITE.h]), schriften);
-    vordruck(z, s, leer);
+    vordruck(z, s, leer, jetzt);
     for (const [n, sp] of SPALTEN.entries()) {
       const [l, r] = GRENZEN[sp];
       let y = OBEN;

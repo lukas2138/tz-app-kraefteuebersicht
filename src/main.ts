@@ -442,8 +442,8 @@ $('ueb-ok').addEventListener('click', () => {
 
 // ---------- PDF ----------
 
-async function pdfBlob(s = ausgabe()): Promise<Blob> {
-  const r = await pdfErzeugen(s, aktiv.geaendert);
+async function pdfBlob(s = ausgabe(), jetzt = new Date()): Promise<Blob> {
+  const r = await pdfErzeugen(s, aktiv.geaendert, jetzt);
   return new Blob([r.bytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
 }
 
@@ -460,7 +460,7 @@ const pdfTeilbar = ((): boolean => {
 })();
 
 const standSchluessel = (): string => `${aktiv.id}:${aktiv.geaendert ?? ''}:${ausgabe().h}`;
-let fertigePdf: { schluessel: string; blob: Blob } | null = null;
+let fertigePdf: { schluessel: string; blob: Blob; name: string; minute: string } | null = null;
 let teilenZeit = 0;
 
 function teilenVorbereiten(): void {
@@ -468,19 +468,32 @@ function teilenVorbereiten(): void {
   clearTimeout(teilenZeit);
   teilenZeit = window.setTimeout(() => {
     const schluessel = standSchluessel();
-    if (fertigePdf?.schluessel === schluessel) return;
-    pdfBlob()
+    const jetzt = new Date();
+    const s = ausgabe();
+    // Beim Arbeitsstand steht die Uhrzeit in der PDF
+    const minute = s.h ? '' : taktisch(jetzt);
+    if (fertigePdf?.schluessel === schluessel && fertigePdf.minute === minute) return;
+    const name = dateiName(s, '.pdf', jetzt);
+    pdfBlob(s, jetzt)
       .then((blob) => {
-        if (standSchluessel() === schluessel) fertigePdf = { schluessel, blob };
+        if (standSchluessel() === schluessel) fertigePdf = { schluessel, blob, name, minute };
       })
       .catch(() => undefined);
   }, 400);
 }
 
+// Uhrzeit der vorbereiteten PDF aktuell halten
+const teilenAuffrischen = (): void => {
+  if (document.visibilityState === 'visible' && !ausgabe().h) teilenVorbereiten();
+};
+if (pdfTeilbar) {
+  setInterval(teilenAuffrischen, 15_000);
+  document.addEventListener('visibilitychange', teilenAuffrischen);
+}
+
 function pdfTeilen(): Promise<void> {
-  const name = dateiName(ausgabe(), '.pdf');
-  const bereit = fertigePdf?.schluessel === standSchluessel() ? fertigePdf.blob : null;
-  if (bereit) {
+  if (fertigePdf?.schluessel === standSchluessel()) {
+    const { blob: bereit, name } = fertigePdf;
     const datei = new File([bereit], name, { type: 'application/pdf' });
     // ohne vorheriges await – sonst verfällt die Nutzeraktion
     return navigator.share({ files: [datei], title: `Kräfteübersicht ${aktiv.einsatz}`.trim() }).catch((e: unknown) => {
@@ -489,6 +502,7 @@ function pdfTeilen(): Promise<void> {
       melden('Teilen wurde vom Browser abgelehnt – PDF gespeichert.', 6000);
     });
   }
+  const name = dateiName(ausgabe(), '.pdf');
   return pdfBlob().then((blob) => {
     herunterladen(blob, name);
     melden('Die PDF war noch nicht fertig vorbereitet – sie wurde gespeichert.', 6000);
