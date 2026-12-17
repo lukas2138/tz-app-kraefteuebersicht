@@ -42,10 +42,9 @@ Hier gesendet (`src/fuehrungsharke.ts`), dort empfangen. Änderungen immer in be
 - Bereits geöffneter Tab: unsichtbares iframe `bruecke.html` der Führungsharke (Nachrichten siehe Kopf von `src/fuehrungsharke.ts`).
 - Übergeben wird die angezeigte Fassung, auch der Arbeitsstand. `Einheit.id` muss gleich bleiben: daran erkennt die Führungsharke Einheiten wieder.
 
-## Schnittstelle zur App Lagekarte (`tz-app-lagekarte`, noch nicht vorhanden, Issue #2)
+## Schnittstelle zur App Lagekarte (`tz-app-lagekarte`, Issue #2)
 
-Nachgebildet nach tz-app-memo. Bis die Lagekarte Kräfteübersichten annimmt, steht `LAGEKARTE_VORHANDEN` in `src/lagekarte.ts` auf `false`;
-beide Knöpfe zeigen dann nur einen Hinweis.
+Nachgebildet nach tz-app-memo. Beide Seiten immer zusammen ändern.
 
 - Jede PDF enthält die eingebettete Datei `tz-kraefteuebersicht.json`: `{ format: 'tz-kraefteuebersicht', version: 1, exportiert, uebersichten: [Uebersicht] }`.
   In der PDF eines Standes steht genau eine Übersicht, deren `staende` nur diesen Stand enthält (`src/codec.ts`, Felder in `src/typen.ts`).
