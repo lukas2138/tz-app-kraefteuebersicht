@@ -8,6 +8,7 @@ import { dateiName, pdfErzeugen } from './pdf';
 import { datenAuslesen } from './pdfdaten';
 import { EEB_DATEI, bogenLesen } from './erfassungsbogen';
 import { einheitAusBogen, schonVorhanden } from './erfassungsbogen-einheit';
+import { ErfassungsbogenSammler, istErfassungsbogenCode } from './erfassungsbogen-qr';
 import { herunterladen, qrPdf, qrPngSpeichern, qrSvg } from './qr';
 import { KameraLeser, codeAusDatei, kameraVerfuegbar } from './qrleser';
 import * as speicher from './speicher';
@@ -598,6 +599,7 @@ function qrlListe(): void {
   ul.innerHTML = '';
   for (const [, t] of teilStand) ul.insertAdjacentHTML('beforeend', `<li>▦ <span>${esc(t)}</span></li>`);
   for (const s of gefunden.values()) ul.insertAdjacentHTML('beforeend', `<li>✓ <span>${esc(standName(s))}</span></li>`);
+  for (const t of eebGelesen) ul.insertAdjacentHTML('beforeend', `<li>⤒ <span>${esc(t)}</span></li>`);
   $<HTMLButtonElement>('qrl-uebernehmen').disabled = !gefunden.size;
 }
 
@@ -618,6 +620,10 @@ function teilAufnehmen(t: Teil): void {
 function codeVerarbeiten(text: string): void {
   if (text === letzterCode) return;
   letzterCode = text;
+  if (istErfassungsbogenCode(text)) {
+    erfassungsbogenCode(text);
+    return;
+  }
   try {
     const g = lesen(text);
     if (g.art === 'stand') {
@@ -627,7 +633,7 @@ function codeVerarbeiten(text: string): void {
       qrlListe();
     } else teilAufnehmen(g.teil);
   } catch {
-    qrlStatus('Kein Code einer Kräfteübersicht.', true);
+    qrlStatus('Kein Code einer Kräfteübersicht und kein Erfassungsbogen.', true);
   }
 }
 
@@ -639,6 +645,8 @@ function leserStoppen(): void {
 
 function qrLesenOeffnen(): void {
   gefunden.clear();
+  eebSammler.leeren();
+  eebGelesen.length = 0;
   teilStand.clear();
   letzterCode = '';
   qrlStatus('');
@@ -875,17 +883,46 @@ async function erfassungsbogenEinlesen(dateien: File[]): Promise<void> {
       meldungen.push(`„${datei.name}“ enthält keinen Erfassungsbogen (nur PDFs von erfassungsbogen.app).`);
       continue;
     }
-    const e = einheitAusBogen(bogenLesen(json), speicher.leereEinheit('e').id);
-    const name = [e.name, e.herkunft].filter(Boolean).join(' ');
-    const da = schonVorhanden(aktiv.einheiten, e);
-    if (da) {
-      meldungen.push(`${name} steht bereits in der Übersicht (${SPALTE_NAME[da.spalte]}) und wurde nicht noch einmal eingetragen.`);
-      continue;
-    }
-    aendern((u) => (u.einheiten = [...u.einheiten, e]));
-    meldungen.push(`${name}: Einsatzstelle.`);
+    meldungen.push(bogenEinfuegen(json).text);
   }
   melden(meldungen.join(' '), 8000);
+}
+
+/** Einheit aus einem Erfassungsbogen (JSON) in die Einsatzstelle des Arbeitsstands setzen; `ok` = neu eingetragen */
+function bogenEinfuegen(json: string): { ok: boolean; text: string } {
+  if (gezeigterStand()) throw new Error('Ein festgeschriebener Stand wird angezeigt – erst „Zum Arbeitsstand“ tippen.');
+  const e = einheitAusBogen(bogenLesen(json), speicher.leereEinheit('e').id);
+  const name = [e.name, e.herkunft].filter(Boolean).join(' ');
+  const da = schonVorhanden(aktiv.einheiten, e);
+  if (da) return { ok: false, text: `${name} steht bereits in der Übersicht (${SPALTE_NAME[da.spalte]}) und wurde nicht noch einmal eingetragen.` };
+  aendern((u) => (u.einheiten = [...u.einheiten, e]));
+  return { ok: true, text: `${name}: Einsatzstelle.` };
+}
+
+// ---------- QR-Code des Erfassungsbogens (erfassungsbogen.app, Issue #12) ----------
+
+const eebSammler = new ErfassungsbogenSammler();
+/** im Dialog eingelesene Erfassungsbögen (Anzeige) */
+const eebGelesen: string[] = [];
+
+function erfassungsbogenCode(text: string): void {
+  try {
+    const r = eebSammler.aufnehmen(text);
+    if (r.art === 'teil') {
+      teilStand.set('erfassungsbogen', `Erfassungsbogen: ${r.haben} von ${r.anzahl} Codes gelesen`);
+      qrlStatus(r.neu ? `Erfassungsbogen: ${r.haben} von ${r.anzahl} Codes gelesen – weiter mit dem nächsten.` : 'Diesen Teil gab es schon – weiter mit dem nächsten.');
+    } else {
+      teilStand.delete('erfassungsbogen');
+      const e = bogenEinfuegen(r.json);
+      eebGelesen.push(e.text);
+      // Der Dialog bleibt offen: so lassen sich mehrere Einheiten nacheinander einlesen
+      qrlStatus(`${e.text}${e.ok ? ' Weitere Erfassungsbögen können direkt gescannt werden.' : ''}`, !e.ok);
+    }
+  } catch (e) {
+    teilStand.delete('erfassungsbogen');
+    qrlStatus(e instanceof Error ? e.message : String(e), true);
+  }
+  qrlListe();
 }
 
 $<HTMLInputElement>('eeb-import').addEventListener('change', (ev) => {
