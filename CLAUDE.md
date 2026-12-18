@@ -56,3 +56,10 @@ Nachgebildet nach tz-app-memo. Beide Seiten immer zusammen ändern.
 - Anderes Gerät: `src/kopplung.ts` und `src/offline.ts` wie in tz-app-memo, hier mit `kraefteuebersicht` an zweiter Stelle in `APP_NAME`
   (dritte Stelle: `fuehrungsharke` in tz-app-fuehrungsharke).
   Die Lagekarte muss die Liste in dieser Reihenfolge übernehmen, weil `offline.ts` die Stelle überträgt. Weitere Quellen nur hinten anfügen.
+
+## Erfassungsbogen von erfassungsbogen.app (Issue #10)
+
+Keine TZ-App, nur Einlesen der PDF (eingebettete Datei `erfassungsbogen.json`, Datenmodell github.com/wattnpapa/eeb-format).
+`src/erfassungsbogen.ts` ist gleichlautend in tz-app-einsatztagebuch; die Vokabular-Tabellen darin stammen aus wattnpapa/bos-vokabulare (EUPL-1.2,
+Herkunftsvermerk im Dateikopf nicht entfernen). Zuordnung Einheitstyp → Zeichen in `src/erfassungsbogen-einheit.ts`.
+Vom Nutzer entschieden: Einheit in die Spalte „Einsatzstelle“, Stärke `F/UF/H=Gesamt`, Herkunft; keine Fahrzeuge, kein Funkrufname.

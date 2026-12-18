@@ -13,6 +13,9 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
 - **Drei Spalten wie Vorlage**; Einheiten per Knopfdruck weitersetzen, der Zeitpunkt wird dabei eingetragen.
 - **Je Einheit**: taktisches Zeichen, Bezeichnung, Stärke (`F/UF/H=Gesamt`), Herkunft, Zeitpunkte (angefordert, abgerückt, eingetroffen), Bemerkung.
   Summe der Stärken je Spalte.
+- **Erfassungsbogen einlesen** von [erfassungsbogen.app](https://erfassungsbogen.app) (keine TZ-App, Issue #10): PDF über
+  „⤒ Erfassungsbogen einlesen“; die Einheit kommt mit Zeichen, Stärke und Herkunft in die Einsatzstelle (eingebettete Datei `erfassungsbogen.json`).
+  QR-Codes des Bogens folgen später.
 - **378 taktische Zeichen** für Einheiten und Personen mit Suche und Kategorien.
 - **Arbeitsstand und Stände**: laufend änderbar; „Fertigstellen“ schreibt den jetzigen Stand mit Datum/Uhrzeit und Prüfsumme (SHA-256) fest.
 - **PDF** (DIN A4 hoch, Vektoren) nach Vorlage, bei vielen Einheiten mehrere Blätter. Sie enthält die Daten als eingebettete Datei
@@ -65,5 +68,7 @@ Taktische Zeichen aktualisieren: `python3 werkzeug/zeichen.py <Klon von jonas-ko
 
 - Taktische Zeichen: [Jonas Köritz](https://github.com/jonas-koeritz/Taktische-Zeichen), CC BY 4.0 (`public/LICENSE-Taktische-Zeichen.txt`);
   geändert: in Pfade umgewandelt, Beschriftungen aus Roboto Slab (Apache 2.0)
+- Kurzformen der THW-Einheitstypen, Fahrzeugtypen und Funkruf-Kennwörter in `src/erfassungsbogen.ts`: [wattnpapa/bos-vokabulare](https://github.com/wattnpapa/bos-vokabulare),
+  Johannes Rudolph, EUPL-1.2
 - pdf-lib: MIT · PeerJS: MIT · fflate: MIT · qrcode-generator (Kazuhiko Arase): MIT · jsQR (Cosmo Wolfe): Apache 2.0
 - Layout nach der Vorlage „Kräfteübersicht“
