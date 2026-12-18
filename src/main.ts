@@ -6,6 +6,8 @@ import { lagekarteGeraet } from './geraete';
 import { LAGEKARTE_ADRESSE, LAGEKARTE_FENSTER, LagekarteBruecke, anLagekarteUebergeben } from './lagekarte';
 import { dateiName, pdfErzeugen } from './pdf';
 import { datenAuslesen } from './pdfdaten';
+import { EEB_DATEI, bogenLesen } from './erfassungsbogen';
+import { einheitAusBogen, schonVorhanden } from './erfassungsbogen-einheit';
 import { herunterladen, qrPdf, qrPngSpeichern, qrSvg } from './qr';
 import { KameraLeser, codeAusDatei, kameraVerfuegbar } from './qrleser';
 import * as speicher from './speicher';
@@ -159,6 +161,7 @@ function tafelRendern(): void {
     (el.querySelector('.einheiten') as HTMLElement).innerHTML = liste.map((e) => einheitHtml(e, !!stand)).join('') || '<li class="leer">Keine Einheiten.</li>';
     (el.querySelector('[data-neu]') as HTMLElement).hidden = !!stand;
   }
+  $('btn-eeb').hidden = !!stand;
 }
 
 function render(): void {
@@ -859,6 +862,37 @@ $<HTMLInputElement>('datei-import').addEventListener('change', (ev) => {
   const datei = input.files?.[0];
   input.value = '';
   if (datei) dateiEinlesen(datei).catch(fehler);
+});
+
+// ---------- Erfassungsbogen von erfassungsbogen.app einlesen (Issue #10) ----------
+
+async function erfassungsbogenEinlesen(dateien: File[]): Promise<void> {
+  if (gezeigterStand()) throw new Error('Ein festgeschriebener Stand wird angezeigt – erst „Zum Arbeitsstand“ tippen.');
+  const meldungen: string[] = [];
+  for (const datei of dateien) {
+    const json = await datenAuslesen(new Uint8Array(await datei.arrayBuffer()), EEB_DATEI).catch(() => null);
+    if (!json) {
+      meldungen.push(`„${datei.name}“ enthält keinen Erfassungsbogen (nur PDFs von erfassungsbogen.app).`);
+      continue;
+    }
+    const e = einheitAusBogen(bogenLesen(json), speicher.leereEinheit('e').id);
+    const name = [e.name, e.herkunft].filter(Boolean).join(' ');
+    const da = schonVorhanden(aktiv.einheiten, e);
+    if (da) {
+      meldungen.push(`${name} steht bereits in der Übersicht (${SPALTE_NAME[da.spalte]}) und wurde nicht noch einmal eingetragen.`);
+      continue;
+    }
+    aendern((u) => (u.einheiten = [...u.einheiten, e]));
+    meldungen.push(`${name}: Einsatzstelle.`);
+  }
+  melden(meldungen.join(' '), 8000);
+}
+
+$<HTMLInputElement>('eeb-import').addEventListener('change', (ev) => {
+  const input = ev.target as HTMLInputElement;
+  const dateien = [...(input.files ?? [])];
+  input.value = '';
+  if (dateien.length) erfassungsbogenEinlesen(dateien).catch(fehler);
 });
 
 $('btn-qr-lesen').addEventListener('click', qrLesenOeffnen);
