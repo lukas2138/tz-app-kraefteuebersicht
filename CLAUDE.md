@@ -63,3 +63,5 @@ Keine TZ-App, nur Einlesen der PDF (eingebettete Datei `erfassungsbogen.json`, D
 `src/erfassungsbogen.ts` ist gleichlautend in tz-app-einsatztagebuch; die Vokabular-Tabellen darin stammen aus wattnpapa/bos-vokabulare (EUPL-1.2,
 Herkunftsvermerk im Dateikopf nicht entfernen). Zuordnung Einheitstyp → Zeichen in `src/erfassungsbogen-einheit.ts`.
 Vom Nutzer entschieden: Einheit in die Spalte „Einsatzstelle“, Stärke `F/UF/H=Gesamt`, Herkunft; keine Fahrzeuge, kein Funkrufname.
+QR-Codes des Erfassungsbogens (Issue #12): `src/erfassungsbogen-qr.ts` (gleichlautend in tz-app-einsatztagebuch) mit dem Codec aus `src/eeb/`
+(unverändert aus wattnpapa/eeb-format, Stand in `src/eeb/HERKUNFT.md`, nie von Hand ändern). Der QR-Dialog bleibt nach einem Bogen offen.
